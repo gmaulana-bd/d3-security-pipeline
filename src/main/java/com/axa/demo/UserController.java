@@ -36,8 +36,7 @@ public class UserController {
                 }
             }
         } catch (SQLException e) {
-            String safeId = id.replaceAll("[\r\n]", "_");
-            log.error("Query failed for id={}", safeId, e);
+            log.error("User query failed", e);
             result.put("error", "Query failed");
         }
         return result;
