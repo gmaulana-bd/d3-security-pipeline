@@ -26,7 +26,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <spotbugs.version>4.8.5.0</spotbugs.version>
         <findsecbugs.version>1.13.0</findsecbugs.version>
-        <dependency-check.version>9.2.0</dependency-check.version>
+        <dependency-check.version>12.2.2</dependency-check.version>
     </properties>
 
     <dependencies>
