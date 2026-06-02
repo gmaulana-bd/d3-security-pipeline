@@ -10,6 +10,7 @@ import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.HashMap;
 import java.util.Map;
+import java.sql.PreparedStatement;
 
 /**
  * UserController (DELIBERATELY VULNERABLE).
@@ -29,13 +30,12 @@ public class UserController {
         Map<String, Object> result = new HashMap<>();
         try {
             Connection conn = DriverManager.getConnection(DB_URL, "sa", "");
-            Statement stmt = conn.createStatement();
-
-            // DELIBERATELY VULNERABLE: SQL concatenation
-            // SpotBugs + FindSecBugs will flag this as SQL_INJECTION_JDBC.
-            // The fix is to use PreparedStatement with a parameter placeholder.
-            String query = "SELECT username, email FROM users WHERE id = " + id;
-            ResultSet rs = stmt.executeQuery(query);
+            // FIXED: use PreparedStatement with parameter placeholder
+            PreparedStatement stmt = conn.prepareStatement(
+                "SELECT username, email FROM users WHERE id = ?"
+            );
+            stmt.setString(1, id);
+            ResultSet rs = stmt.executeQuery();
 
             if (rs.next()) {
                 result.put("username", rs.getString("username"));
