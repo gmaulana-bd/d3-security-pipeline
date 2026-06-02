@@ -7,7 +7,7 @@ name: D3 Security Pipeline
 
 on:
   push:
-    branches: [ main, vulnerable-feature, fixed ]
+    branches: [ main ]
   pull_request:
     branches: [ main ]
 
