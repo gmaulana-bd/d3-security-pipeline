@@ -4,48 +4,44 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.sql.DataSource;
 import java.sql.Connection;
-import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.Statement;
 import java.util.HashMap;
 import java.util.Map;
-import java.sql.PreparedStatement;
 
 /**
- * UserController (DELIBERATELY VULNERABLE).
+ * UserController (FIXED VERSION).
  *
- * Contains a deliberate SQL injection vulnerability for the D3b demo.
- * SpotBugs with FindSecBugs will detect this as SQL_INJECTION_JDBC.
- *
- * See the 'fixed' branch for the parameterized-query version.
+ * SQL injection fixed via PreparedStatement.
+ * Hardcoded credentials removed via DataSource injection.
+ * Resource leaks fixed via try-with-resources.
  */
 @RestController
 public class UserController {
 
-    private static final String DB_URL = "jdbc:h2:mem:testdb";
+    private final DataSource dataSource;
+
+    public UserController(DataSource dataSource) {
+        this.dataSource = dataSource;
+    }
 
     @GetMapping("/user")
     public Map<String, Object> getUser(@RequestParam String id) {
         Map<String, Object> result = new HashMap<>();
-        try {
-            Connection conn = DriverManager.getConnection(DB_URL, "sa", "");
-            // FIXED: use PreparedStatement with parameter placeholder
-            PreparedStatement stmt = conn.prepareStatement(
-                "SELECT username, email FROM users WHERE id = ?"
-            );
+        String query = "SELECT username, email FROM users WHERE id = ?";
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(query)) {
             stmt.setString(1, id);
-            ResultSet rs = stmt.executeQuery();
-
-            if (rs.next()) {
-                result.put("username", rs.getString("username"));
-                result.put("email", rs.getString("email"));
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    result.put("username", rs.getString("username"));
+                    result.put("email", rs.getString("email"));
+                }
             }
-            rs.close();
-            stmt.close();
-            conn.close();
         } catch (Exception e) {
-            result.put("error", e.getMessage());
+            result.put("error", "Query failed");
         }
         return result;
     }

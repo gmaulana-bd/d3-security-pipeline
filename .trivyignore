@@ -1,0 +1,28 @@
+# This demo focuses on the deliberately-planted Log4Shell vulnerability.
+# The CVEs below come from the Spring Boot 3.2.5 BOM's transitive dependencies
+# (Tomcat, Spring Framework). They are real but out of scope for THIS demo,
+# which teaches the gate mechanism using Log4j as the example.
+# In a real project, these would be remediated by upgrading Spring Boot.
+CVE-2025-24813
+CVE-2026-41293
+CVE-2026-43512
+CVE-2026-43515
+CVE-2024-34750
+CVE-2024-50379
+CVE-2024-56337
+CVE-2025-48988
+CVE-2025-48989
+CVE-2025-52520
+CVE-2025-53506
+CVE-2025-55752
+CVE-2026-24734
+CVE-2026-24880
+CVE-2026-34483
+CVE-2026-34487
+CVE-2026-41284
+CVE-2026-42498
+CVE-2026-43513
+CVE-2025-22235
+CVE-2025-41249
+CVE-2024-38816
+CVE-2024-38819

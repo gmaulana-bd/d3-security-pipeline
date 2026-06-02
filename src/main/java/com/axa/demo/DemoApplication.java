@@ -4,7 +4,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 /**
- * D3b Security Pipeline Demo (DELIBERATELY VULNERABLE).
+ * D3 Security Pipeline Demo (DELIBERATELY VULNERABLE).
  *
  * This application is intentionally insecure to demonstrate the CI/CD security pipeline.
  * See the 'fixed' branch for the corrected version.
