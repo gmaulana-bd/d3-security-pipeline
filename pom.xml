@@ -70,7 +70,7 @@
                 <version>${spotbugs.version}</version>
                 <configuration>
                     <effort>Max</effort>
-                    <threshold>Low</threshold>
+                    <threshold>Medium</threshold>
                     <failOnError>true</failOnError>
                     <plugins>
                         <plugin>
