@@ -1,4 +1,4 @@
-# D3b Security Pipeline (Java): CI/CD Demo
+# D3 Security Pipeline (Java): CI/CD Demo
 
 **Demo 4 in the AXA Secure SDLC Training (slide 34).**
 
