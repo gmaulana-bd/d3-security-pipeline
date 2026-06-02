@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+    <!-- SPRING_ENDPOINT is informational, not a vulnerability. FindSecBugs
+         flags every Spring controller as an entry point worth reviewing.
+         Excluding it so this informational note does not fail the build.
+         All real findings (SQL injection, hardcoded credentials, etc.)
+         remain active and will still fail the build. -->
+    <Match>
+        <Bug pattern="SPRING_ENDPOINT"/>
+    </Match>
+</FindBugsFilter>
