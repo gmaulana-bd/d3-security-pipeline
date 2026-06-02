@@ -14,7 +14,7 @@ import java.util.Map;
 /**
  * UserController (DELIBERATELY VULNERABLE).
  *
- * Contains a deliberate SQL injection vulnerability for the D3b demo.
+ * Contains a deliberate SQL injection vulnerability for the D3 demo.
  * SpotBugs with FindSecBugs will detect this as SQL_INJECTION_JDBC.
  *
  * See the 'fixed' branch for the parameterized-query version.
