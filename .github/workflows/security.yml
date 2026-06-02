@@ -6,6 +6,8 @@ name: D3 Security Pipeline
 # The pipeline PASSES after the developer commits the fix.
 
 on:
+  push:
+    branches: [ main ]
   pull_request:
     branches: [ main ]
 
