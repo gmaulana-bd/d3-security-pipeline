@@ -8,9 +8,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -23,21 +22,25 @@ public class UserController {
     @GetMapping("/user")
     public Map<String, Object> getUser(@RequestParam String id) {
         Map<String, Object> result = new HashMap<>();
-        String dbUser = System.getenv("DB_USER");
-        String dbPassword = System.getenv("DB_PASSWORD");
-        String query = "SELECT username, email FROM users WHERE id = ?";
-        try (Connection conn = DriverManager.getConnection(DB_URL, dbUser, dbPassword);
-             PreparedStatement stmt = conn.prepareStatement(query)) {
-            stmt.setString(1, id);
-            try (ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) {
-                    result.put("username", rs.getString("username"));
-                    result.put("email", rs.getString("email"));
-                }
+        try {
+            // VULNERABLE: hardcoded credentials
+            Connection conn = DriverManager.getConnection(DB_URL, "sa", "");
+            Statement stmt = conn.createStatement();
+
+            // VULNERABLE: SQL concatenation, user input goes straight into the query
+            String query = "SELECT username, email FROM users WHERE id = " + id;
+            ResultSet rs = stmt.executeQuery(query);
+
+            if (rs.next()) {
+                result.put("username", rs.getString("username"));
+                result.put("email", rs.getString("email"));
             }
-        } catch (SQLException e) {
+            rs.close();
+            stmt.close();
+            conn.close();
+        } catch (Exception e) {
             log.error("User query failed", e);
-            result.put("error", "Query failed");
+            result.put("error", e.getMessage());
         }
         return result;
     }
