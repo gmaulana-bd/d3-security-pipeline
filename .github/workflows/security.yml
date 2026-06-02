@@ -1,4 +1,4 @@
-name: D3b Security Pipeline
+name: D3 Security Pipeline
 
 # AXA Secure SDLC Training - Demo 4 (Slide 34)
 # Demonstrates SAST + SCA + Secret Scan running in parallel in CI/CD.
